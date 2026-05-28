@@ -348,19 +348,19 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ── About / Skills Section ─────────────────────────────────── */
 @media (max-width: 768px) {
-  #about div[style*="display: grid"] {
+  .about-layout-grid {
     grid-template-columns: 1fr !important;
     gap: 2rem !important;
   }
 
   /* 2-col card grid → 1 col on mobile */
-  #about div[style*="grid-template-columns: 1fr 1fr"] {
+  .about-card-grid {
     grid-template-columns: 1fr !important;
     gap: 1rem !important;
   }
 
   /* SkillMatrix width override */
-  #about div[style*="width: 92%"] {
+  .skill-matrix-dashboard {
     width: 100% !important;
     max-width: 100% !important;
   }

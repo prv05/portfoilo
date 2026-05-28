@@ -67,9 +67,9 @@ const About = () => {
           <p style={styles.sectionSubtitle}>CS FOUNDATIONS &amp; QA SYSTEMS CAPABILITIES</p>
         </div>
 
-        <div style={styles.layoutGrid}>
+        <div style={styles.layoutGrid} className="about-layout-grid">
           {/* Left panel: Skill Cards */}
-          <div style={styles.cardGrid}>
+          <div style={styles.cardGrid} className="about-card-grid">
             {coreCS.map((item, idx) => (
               <div 
                 key={idx} 
@@ -366,7 +366,7 @@ if (typeof document !== 'undefined') {
       #about .container {
         overflow-x: hidden !important;
       }
-      #about div[style*="display: grid"] {
+      .about-layout-grid {
         grid-template-columns: 1fr !important;
         gap: 2rem !important;
         min-width: 0 !important;
@@ -377,7 +377,7 @@ if (typeof document !== 'undefined') {
       #about {
         overflow-x: hidden !important;
       }
-      #about div[style*="grid-template-columns: 1fr 1fr"] {
+      .about-card-grid {
         grid-template-columns: 1fr !important;
         gap: 1rem !important;
       }
@@ -385,9 +385,14 @@ if (typeof document !== 'undefined') {
         padding: 1rem !important;
       }
       #about h2 {
-        font-size: 1.2rem !important;
+        font-size: 1.15rem !important;
         letter-spacing: 1px !important;
         word-break: break-word !important;
+      }
+      #about p.section-subtitle {
+        font-size: 0.65rem !important;
+        word-break: break-word !important;
+        white-space: normal !important;
       }
       #about h3 {
         font-size: 0.75rem !important;
@@ -399,6 +404,12 @@ if (typeof document !== 'undefined') {
       .tech-tag {
         font-size: 0.68rem !important;
         padding: 3px 7px !important;
+        word-break: break-word !important;
+      }
+      /* Prevent skill matrix title from overflowing */
+      .skills-wrapper div[style*="fontSize: 0.7rem"] {
+        font-size: 0.55rem !important;
+        word-break: break-word !important;
       }
     }
   `;

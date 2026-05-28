@@ -148,7 +148,7 @@ const SkillMatrix = () => {
   const categories = ["All", "AI & Data Science", "Cloud & DevOps", "Web Systems", "Databases"];
 
   return (
-    <div ref={containerRef} style={styles.dashboardContainer} className="glass-panel">
+    <div ref={containerRef} style={styles.dashboardContainer} className="glass-panel skill-matrix-dashboard">
       {/* HTML5 Circuitry Background Canvas */}
       <canvas ref={canvasRef} style={styles.circuitCanvas} />
 
@@ -312,6 +312,9 @@ const styles = {
     color: '#00f2fe',
     letterSpacing: '1px',
     fontWeight: 'bold',
+    wordBreak: 'break-word',
+    overflowWrap: 'break-word',
+    whiteSpace: 'normal',
   },
   activeBadge: {
     marginLeft: 'auto',
