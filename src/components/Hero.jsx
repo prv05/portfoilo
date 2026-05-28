@@ -6,6 +6,15 @@ const Hero = () => {
   const [consoleLines, setConsoleLines] = useState([]);
   const [activeCursor, setActiveCursor] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Detect mobile viewport
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
 
   // Dynamic sub-role typewriter loop states
   const roles = [
@@ -219,48 +228,52 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Interactive Shell Console */}
-          <div style={styles.terminalWrapper}>
-            <div className="glass-panel" style={styles.terminalBody}>
-              <div style={styles.terminalHeader}>
-                <div style={styles.windowDots}>
-                  <span style={{ ...styles.dot, backgroundColor: '#ff5f56' }}></span>
-                  <span style={{ ...styles.dot, backgroundColor: '#ffbd2e' }}></span>
-                  <span style={{ ...styles.dot, backgroundColor: '#27c93f' }}></span>
-                </div>
-                <div style={styles.terminalTitle}>kernel_diag.log</div>
-                <div style={styles.terminalStatus}>SYS: ONLINE</div>
-              </div>
-              <div style={styles.terminalConsole}>
-                {consoleLines.map((line, idx) => (
-                  <div 
-                    key={idx} 
-                    style={{
-                      ...styles.consoleLine,
-                      color: line.startsWith('$') ? '#00f2fe' : line.includes('OK') ? '#39ff14' : '#e2e8f0'
-                    }}
-                  >
-                    {line}
+          {/* Interactive Shell Console — hidden on mobile */}
+          {!isMobile && (
+            <div style={styles.terminalWrapper}>
+              <div className="glass-panel" style={styles.terminalBody}>
+                <div style={styles.terminalHeader}>
+                  <div style={styles.windowDots}>
+                    <span style={{ ...styles.dot, backgroundColor: '#ff5f56' }}></span>
+                    <span style={{ ...styles.dot, backgroundColor: '#ffbd2e' }}></span>
+                    <span style={{ ...styles.dot, backgroundColor: '#27c93f' }}></span>
                   </div>
-                ))}
-                <div style={styles.cursorLine}>
-                  <span style={styles.prompt}>$</span>
-                  <span style={styles.cursor}>{activeCursor ? '█' : ' '}</span>
+                  <div style={styles.terminalTitle}>kernel_diag.log</div>
+                  <div style={styles.terminalStatus}>SYS: ONLINE</div>
+                </div>
+                <div style={styles.terminalConsole}>
+                  {consoleLines.map((line, idx) => (
+                    <div 
+                      key={idx} 
+                      style={{
+                        ...styles.consoleLine,
+                        color: line.startsWith('$') ? '#00f2fe' : line.includes('OK') ? '#39ff14' : '#e2e8f0'
+                      }}
+                    >
+                      {line}
+                    </div>
+                  ))}
+                  <div style={styles.cursorLine}>
+                    <span style={styles.prompt}>$</span>
+                    <span style={styles.cursor}>{activeCursor ? '█' : ' '}</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
 
-        {/* Scroll Indicator */}
-        <div 
-          onClick={() => handleScrollTo('about')}
-          style={styles.scrollIndicator}
-          className="bounce-scroll"
-        >
-          <span style={styles.scrollText}>SCROLL TO INITIALIZE CORE</span>
-          <ArrowDown size={14} style={{ color: '#00f2fe' }} />
-        </div>
+        {/* Scroll Indicator — hidden on mobile */}
+        {!isMobile && (
+          <div
+            onClick={() => handleScrollTo('about')}
+            style={styles.scrollIndicator}
+            className="bounce-scroll"
+          >
+            <span style={styles.scrollText}>SCROLL TO INITIALIZE CORE</span>
+            <ArrowDown size={14} style={{ color: '#00f2fe' }} />
+          </div>
+        )}
       </div>
 
       {/* High-tech Full Size Avatar Lightbox Modal */}
@@ -622,6 +635,7 @@ const styles = {
 if (typeof document !== 'undefined') {
   const styleEl = document.createElement('style');
   styleEl.innerHTML = `
+    /* ── Tablet ──────────────────────────────────────── */
     @media (max-width: 960px) {
       #hero .container {
         padding-top: 6rem;
@@ -630,11 +644,88 @@ if (typeof document !== 'undefined') {
         grid-template-columns: 1fr !important;
         gap: 2rem !important;
       }
-      #hero h1[style*="font-size: 3.6rem"] {
+      #hero h1 {
         font-size: 2.6rem !important;
       }
     }
-    
+
+    /* ── Mobile ──────────────────────────────────────── */
+    @media (max-width: 640px) {
+      #hero .container {
+        padding-top: 5rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+      }
+
+      /* Single column layout */
+      #hero div[style*="display: grid"] {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+      }
+
+      /* Title — prevent overflow */
+      #hero h1 {
+        font-size: 1.85rem !important;
+        letter-spacing: -0.5px !important;
+        line-height: 1.1 !important;
+        word-break: break-word !important;
+      }
+
+      /* Subtitle */
+      #hero h2 {
+        font-size: 0.95rem !important;
+        margin: 0.5rem 0 1rem 0 !important;
+      }
+
+      /* Description */
+      #hero p {
+        font-size: 0.8rem !important;
+        max-width: 100% !important;
+        line-height: 1.6 !important;
+      }
+
+      /* Profile row */
+      #hero div[style*="alignItems: center; gap: 1.2rem"] {
+        gap: 0.75rem !important;
+      }
+
+      /* Avatar smaller */
+      #hero div[style*="width: 120px"] {
+        width: 72px !important;
+        height: 72px !important;
+        min-width: 72px !important;
+      }
+
+      /* Tagline text */
+      #hero span[style*="font-size: 0.7rem"] {
+        font-size: 0.58rem !important;
+      }
+
+      /* Buttons — stack vertically, full width */
+      #hero div[style*="gap: 1rem"][style*="display: flex"] {
+        flex-direction: column !important;
+        gap: 0.65rem !important;
+        width: 100% !important;
+      }
+      #hero button {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 11px 16px !important;
+      }
+
+      /* Hide the terminal panel on mobile */
+      #hero div[style*="terminalWrapper"],
+      #hero div[style*="position: relative"][style*="terminalBody"] {
+        display: none !important;
+      }
+
+      /* Hide scroll indicator on mobile */
+      #hero div[style*="position: absolute"][style*="bottom: 2.5rem"] {
+        display: none !important;
+      }
+    }
+
+    /* ── Button hover effects ────────────────────────── */
     .hover-btn-primary:hover {
       box-shadow: 0 0 25px rgba(0, 242, 254, 0.5) !important;
       transform: translateY(-2px);

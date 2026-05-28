@@ -1,11 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { Terminal, Cpu, HardDrive, Wifi } from 'lucide-react';
+import { Terminal, Cpu, HardDrive, Wifi, Menu, X } from 'lucide-react';
 
 const Navbar = () => {
   const [latency, setLatency] = useState(24);
   const [time, setTime] = useState('');
-  
-  // Real-time micro-jitter for high-fidelity interactive simulation
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Detect mobile
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
+  // Real-time HUD stats
   useEffect(() => {
     const latencyInterval = setInterval(() => {
       setLatency(prev => {
@@ -28,18 +38,25 @@ const Navbar = () => {
 
   const handleNavClick = (id) => {
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    setMenuOpen(false); // close menu after click
   };
+
+  const navItems = [
+    { id: 'hero',     num: '01_', label: 'HERO'  },
+    { id: 'about',    num: '02_', label: 'CORE'  },
+    { id: 'projects', num: '03_', label: 'DECK'  },
+    { id: 'timeline', num: '04_', label: 'TRAIL' },
+    { id: 'terminal', num: '05_', label: 'SHELL' },
+  ];
 
   return (
     <header style={styles.header}>
-      {/* Top HUD decoration bar */}
-      <div style={styles.hudTopLine}></div>
-      
+      {/* Top HUD gradient bar */}
+      <div style={styles.hudTopLine} />
+
       <div style={styles.navContainer}>
-        {/* Futuristic System Logo */}
+        {/* Brand logo */}
         <div style={styles.brandGroup}>
           <Terminal size={18} style={styles.brandIcon} />
           <span style={styles.brandText}>
@@ -47,51 +64,78 @@ const Navbar = () => {
           </span>
         </div>
 
-        {/* HUD Stats Dashboard (Hidden on small mobile) */}
-        <div className="hud-dashboard" style={styles.dashboard}>
-          <div style={styles.statBox}>
-            <Cpu size={12} style={styles.statIcon} />
-            <span style={styles.statLabel}>CORE: </span>
-            <span style={styles.statVal}>OK [3.8GHz]</span>
+        {/* HUD Stats — desktop only */}
+        {!isMobile && (
+          <div style={styles.dashboard}>
+            <div style={styles.statBox}>
+              <Cpu size={12} style={styles.statIcon} />
+              <span style={styles.statLabel}>CORE: </span>
+              <span style={styles.statVal}>OK [3.8GHz]</span>
+            </div>
+            <div style={styles.statBox}>
+              <HardDrive size={12} style={styles.statIcon} />
+              <span style={styles.statLabel}>RAM: </span>
+              <span style={styles.statVal}>8.4 GB / 32GB</span>
+            </div>
+            <div style={styles.statBox}>
+              <Wifi size={12} style={{ ...styles.statIcon, color: '#39ff14' }} />
+              <span style={styles.statLabel}>PING: </span>
+              <span style={{ ...styles.statVal, color: '#39ff14' }}>{latency}ms</span>
+            </div>
+            <div style={styles.statBox}>
+              <span style={styles.statLabel}>SYS_TIME: </span>
+              <span style={styles.statVal}>{time || '00:00:00'}</span>
+            </div>
           </div>
-          
-          <div style={styles.statBox}>
-            <HardDrive size={12} style={styles.statIcon} />
-            <span style={styles.statLabel}>RAM: </span>
-            <span style={styles.statVal}>8.4 GB / 32GB</span>
-          </div>
+        )}
 
-          <div style={styles.statBox}>
-            <Wifi size={12} style={{ ...styles.statIcon, color: '#39ff14' }} />
-            <span style={styles.statLabel}>PING: </span>
-            <span style={{ ...styles.statVal, color: '#39ff14' }}>{latency}ms</span>
-          </div>
+        {/* Desktop nav links */}
+        {!isMobile && (
+          <nav style={styles.navLinks}>
+            {navItems.map(item => (
+              <button
+                key={item.id}
+                onClick={() => handleNavClick(item.id)}
+                style={styles.navLink}
+                className="nav-btn-hover"
+              >
+                <span style={styles.linkNum}>{item.num}</span>{item.label}
+              </button>
+            ))}
+          </nav>
+        )}
 
-          <div style={styles.statBox}>
-            <span style={styles.statLabel}>SYS_TIME: </span>
-            <span style={styles.statVal}>{time || '00:00:00'}</span>
-          </div>
-        </div>
-
-        {/* Navigation Deck */}
-        <nav style={styles.navLinks}>
-          <button onClick={() => handleNavClick('hero')} style={styles.navLink}>
-            <span style={styles.linkNum}>01_</span>HERO
+        {/* Mobile hamburger button */}
+        {isMobile && (
+          <button
+            onClick={() => setMenuOpen(prev => !prev)}
+            style={styles.hamburger}
+            aria-label="Toggle navigation menu"
+          >
+            {menuOpen
+              ? <X size={22} style={{ color: '#00f2fe' }} />
+              : <Menu size={22} style={{ color: '#00f2fe' }} />
+            }
           </button>
-          <button onClick={() => handleNavClick('about')} style={styles.navLink}>
-            <span style={styles.linkNum}>02_</span>CORE
-          </button>
-          <button onClick={() => handleNavClick('projects')} style={styles.navLink}>
-            <span style={styles.linkNum}>03_</span>DECK
-          </button>
-          <button onClick={() => handleNavClick('timeline')} style={styles.navLink}>
-            <span style={styles.linkNum}>04_</span>TRAIL
-          </button>
-          <button onClick={() => handleNavClick('terminal')} style={styles.navLink}>
-            <span style={styles.linkNum}>05_</span>SHELL
-          </button>
-        </nav>
+        )}
       </div>
+
+      {/* Mobile slide-down menu */}
+      {isMobile && menuOpen && (
+        <nav style={styles.mobileMenu}>
+          {navItems.map(item => (
+            <button
+              key={item.id}
+              onClick={() => handleNavClick(item.id)}
+              style={styles.mobileNavLink}
+              className="mobile-nav-btn-hover"
+            >
+              <span style={styles.mobileLinkNum}>{item.num}</span>
+              {item.label}
+            </button>
+          ))}
+        </nav>
+      )}
     </header>
   );
 };
@@ -103,8 +147,8 @@ const styles = {
     left: 0,
     width: '100%',
     zIndex: 999,
-    background: 'rgba(3, 0, 11, 0.65)',
-    backdropFilter: 'blur(10px)',
+    background: 'rgba(3, 0, 11, 0.85)',
+    backdropFilter: 'blur(12px)',
     borderBottom: '1px solid rgba(0, 242, 254, 0.12)',
     boxShadow: '0 4px 30px rgba(0, 0, 0, 0.5)',
   },
@@ -117,7 +161,7 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: '0.8rem 2rem',
+    padding: '0.75rem 1.5rem',
     maxWidth: '1400px',
     margin: '0 auto',
     width: '100%',
@@ -126,6 +170,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '0.5rem',
+    flexShrink: 0,
   },
   brandIcon: {
     color: '#00f2fe',
@@ -137,6 +182,7 @@ const styles = {
     fontWeight: '700',
     color: '#e2e8f0',
     letterSpacing: '1px',
+    whiteSpace: 'nowrap',
   },
   brandVersion: {
     color: '#94a3b8',
@@ -159,18 +205,12 @@ const styles = {
     fontSize: '0.68rem',
     fontFamily: "'Fira Code', monospace",
   },
-  statIcon: {
-    color: '#94a3b8',
-  },
-  statLabel: {
-    color: '#64748b',
-  },
-  statVal: {
-    color: '#e2e8f0',
-  },
+  statIcon: { color: '#94a3b8' },
+  statLabel: { color: '#64748b' },
+  statVal: { color: '#e2e8f0' },
   navLinks: {
     display: 'flex',
-    gap: '1rem',
+    gap: '0.5rem',
   },
   navLink: {
     background: 'none',
@@ -181,34 +221,80 @@ const styles = {
     fontSize: '0.75rem',
     fontWeight: '500',
     letterSpacing: '1px',
-    padding: '6px 12px',
+    padding: '6px 10px',
     borderRadius: '4px',
     transition: 'all 0.3s ease',
     outline: 'none',
     display: 'flex',
     alignItems: 'center',
+    whiteSpace: 'nowrap',
   },
   linkNum: {
     color: '#00f2fe',
     fontSize: '0.65rem',
     marginRight: '2px',
   },
+  // ── Mobile hamburger ───────────────────────────────────────
+  hamburger: {
+    background: 'none',
+    border: '1px solid rgba(0, 242, 254, 0.25)',
+    borderRadius: '6px',
+    padding: '6px 8px',
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    outline: 'none',
+    transition: 'all 0.2s ease',
+  },
+  // ── Mobile dropdown menu ───────────────────────────────────
+  mobileMenu: {
+    display: 'flex',
+    flexDirection: 'column',
+    background: 'rgba(3, 0, 11, 0.97)',
+    borderTop: '1px solid rgba(0, 242, 254, 0.15)',
+    padding: '0.5rem 0',
+  },
+  mobileNavLink: {
+    background: 'none',
+    border: 'none',
+    color: '#94a3b8',
+    cursor: 'pointer',
+    fontFamily: "'Orbitron', sans-serif",
+    fontSize: '0.82rem',
+    fontWeight: '600',
+    letterSpacing: '1.5px',
+    padding: '0.9rem 1.5rem',
+    textAlign: 'left',
+    outline: 'none',
+    display: 'flex',
+    alignItems: 'center',
+    borderBottom: '1px solid rgba(255, 255, 255, 0.03)',
+    transition: 'all 0.2s ease',
+    width: '100%',
+  },
+  mobileLinkNum: {
+    color: '#00f2fe',
+    fontSize: '0.7rem',
+    marginRight: '8px',
+    fontWeight: '400',
+  },
 };
 
-// Add responsive override for media query to hide dashboard on mobile devices
+// Hover effects
 if (typeof document !== 'undefined') {
   const styleEl = document.createElement('style');
   styleEl.innerHTML = `
-    @media (max-width: 900px) {
-      .hud-dashboard {
-        display: none !important;
-      }
-    }
-    header button:hover {
+    .nav-btn-hover:hover {
       color: #00f2fe !important;
       background: rgba(0, 242, 254, 0.06) !important;
       box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
       transform: translateY(-1px);
+    }
+    .mobile-nav-btn-hover:hover {
+      color: #00f2fe !important;
+      background: rgba(0, 242, 254, 0.06) !important;
+      padding-left: 2rem !important;
     }
   `;
   document.head.appendChild(styleEl);

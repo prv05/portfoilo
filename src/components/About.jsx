@@ -179,23 +179,28 @@ const styles = {
     fontSize: '1.8rem',
     fontWeight: '800',
     letterSpacing: '3px',
+    wordBreak: 'break-word',
+    overflowWrap: 'break-word',
   },
   sectionSubtitle: {
     fontFamily: "'Fira Code', monospace",
     fontSize: '0.72rem',
     color: '#64748b',
     marginTop: '4px',
+    overflowWrap: 'break-word',
   },
   layoutGrid: {
     display: 'grid',
     gridTemplateColumns: '1.1fr 0.9fr',
     gap: '3rem',
     alignItems: 'start',
+    minWidth: 0,
   },
   cardGrid: {
     display: 'grid',
     gridTemplateColumns: '1fr 1fr',
     gap: '1.5rem',
+    minWidth: 0,
   },
   card: {
     padding: '1.5rem',
@@ -203,19 +208,25 @@ const styles = {
     flexDirection: 'column',
     justifyContent: 'space-between',
     minHeight: '210px',
-    background: 'rgba(10, 6, 27, 0.95)', /* Opaque dark background to block text-slicing background lines */
+    minWidth: 0,
+    overflow: 'hidden',
+    background: 'rgba(10, 6, 27, 0.95)',
   },
   cardIconHeader: {
     display: 'flex',
-    alignItems: 'center',
-    gap: '12px',
+    alignItems: 'flex-start',
+    gap: '10px',
     marginBottom: '0.8rem',
+    flexWrap: 'wrap',
   },
   cardTitle: {
     fontFamily: "'Orbitron', sans-serif",
     fontSize: '0.85rem',
     fontWeight: '700',
     color: '#e2e8f0',
+    wordBreak: 'break-word',
+    overflowWrap: 'break-word',
+    lineHeight: '1.3',
   },
   cardDesc: {
     fontSize: '0.8rem',
@@ -223,11 +234,14 @@ const styles = {
     lineHeight: '1.6',
     flexGrow: 1,
     marginBottom: '1rem',
+    wordBreak: 'break-word',
+    overflowWrap: 'break-word',
   },
   tagGroup: {
     display: 'flex',
     flexWrap: 'wrap',
     gap: '6px',
+    overflowX: 'hidden',
   },
   metricsWrapper: {
     display: 'flex',
@@ -347,15 +361,44 @@ const styles = {
 if (typeof document !== 'undefined') {
   const styleEl = document.createElement('style');
   styleEl.innerHTML = `
+    /* About section — layout grid collapses at tablet */
     @media (max-width: 960px) {
+      #about .container {
+        overflow-x: hidden !important;
+      }
       #about div[style*="display: grid"] {
         grid-template-columns: 1fr !important;
-        gap: 2.5rem !important;
+        gap: 2rem !important;
+        min-width: 0 !important;
       }
     }
-    @media (max-width: 600px) {
+    /* Card grid collapses to 1 col on mobile */
+    @media (max-width: 640px) {
+      #about {
+        overflow-x: hidden !important;
+      }
       #about div[style*="grid-template-columns: 1fr 1fr"] {
         grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+      }
+      #about div[style*="padding: 1.5rem"] {
+        padding: 1rem !important;
+      }
+      #about h2 {
+        font-size: 1.2rem !important;
+        letter-spacing: 1px !important;
+        word-break: break-word !important;
+      }
+      #about h3 {
+        font-size: 0.75rem !important;
+        word-break: break-word !important;
+      }
+      #about p {
+        font-size: 0.78rem !important;
+      }
+      .tech-tag {
+        font-size: 0.68rem !important;
+        padding: 3px 7px !important;
       }
     }
   `;
