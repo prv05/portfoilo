@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Terminal as TerminalIcon, Send, CheckCircle, Database } from 'lucide-react';
+import { Terminal as TerminalIcon, Send, CheckCircle, Database, Mail } from 'lucide-react';
+import { Github, Linkedin } from './SocialIcons';
 
 // Web3Forms Access Key configuration loaded dynamically from environment variables
 const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "53000b21-4fa3-4318-ae2d-d602db0ebca8";
@@ -345,6 +346,22 @@ const Terminal = () => {
                 </button>
               </form>
             )}
+
+            {/* External Secure Links */}
+            <div style={styles.socialLinksContainer}>
+              <a href="mailto:prathamvernekar05@gmail.com" style={styles.socialBtn} className="social-btn-hover">
+                <Mail size={16} />
+                <span>EMAIL</span>
+              </a>
+              <a href="https://github.com/prathamvernekar05" target="_blank" rel="noreferrer" style={styles.socialBtn} className="social-btn-hover">
+                <Github size={16} />
+                <span>GITHUB</span>
+              </a>
+              <a href="https://linkedin.com/in/pratham-vernekar" target="_blank" rel="noreferrer" style={styles.socialBtn} className="social-btn-hover">
+                <Linkedin size={16} />
+                <span>LINKEDIN</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -556,6 +573,25 @@ const styles = {
     lineHeight: '1.6',
     maxWidth: '300px',
   },
+  socialLinksContainer: {
+    display: 'flex',
+    gap: '1.5rem',
+    marginTop: '2rem',
+    paddingTop: '1.5rem',
+    borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+    justifyContent: 'center',
+  },
+  socialBtn: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    color: '#94a3b8',
+    textDecoration: 'none',
+    fontFamily: "'Orbitron', sans-serif",
+    fontSize: '0.75rem',
+    letterSpacing: '1px',
+    transition: 'all 0.3s ease',
+  },
 };
 
 // Form validation hover styling
@@ -565,6 +601,10 @@ if (typeof document !== 'undefined') {
     .form-submit-hover:hover {
       box-shadow: 0 0 25px rgba(255, 0, 127, 0.5) !important;
       transform: translateY(-1px);
+    }
+    .social-btn-hover:hover {
+      color: #00f2fe !important;
+      text-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
     }
     .fieldInput:focus, .fieldTextarea:focus {
       border-color: #00f2fe !important;

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Terminal, ArrowDown, Cpu, ChevronRight, X } from 'lucide-react';
+import { Terminal, ArrowDown, Cpu, ChevronRight, X, Mail } from 'lucide-react';
+import { Github, Linkedin } from './SocialIcons';
 import prathamPhoto from '../assets/photo_2026-05-28_15-08-26.jpg';
 
 const Hero = () => {
@@ -208,6 +209,21 @@ const Hero = () => {
               AI/ML and Cloud Developer with hands-on experience building scalable full-stack systems and integrating machine learning models into real-time applications. Strong foundation in computer vision, NLP, and high-performance APIs.
             </p>
 
+            <div style={styles.socialGroup}>
+              <a href="mailto:prathamvernekar05@gmail.com" style={styles.socialLink} className="social-hover">
+                <Mail size={18} />
+                <span>EMAIL</span>
+              </a>
+              <a href="https://github.com/prathamvernekar05" target="_blank" rel="noreferrer" style={styles.socialLink} className="social-hover">
+                <Github size={18} />
+                <span>GITHUB</span>
+              </a>
+              <a href="https://linkedin.com/in/pratham-vernekar" target="_blank" rel="noreferrer" style={styles.socialLink} className="social-hover">
+                <Linkedin size={18} />
+                <span>LINKEDIN</span>
+              </a>
+            </div>
+
             <div style={styles.btnGroup}>
               <button 
                 onClick={() => handleScrollTo('projects')}
@@ -351,7 +367,25 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '1.2rem',
-    marginBottom: '1rem',
+    marginBottom: '2.5rem',
+  },
+  socialGroup: {
+    display: 'flex',
+    gap: '1.5rem',
+    marginBottom: '2.5rem',
+    flexWrap: 'wrap',
+  },
+  socialLink: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    color: '#94a3b8',
+    textDecoration: 'none',
+    fontFamily: "'Orbitron', sans-serif",
+    fontSize: '0.8rem',
+    fontWeight: '600',
+    letterSpacing: '1px',
+    transition: 'all 0.3s ease',
   },
   avatarWrapper: {
     position: 'relative',
@@ -737,6 +771,12 @@ if (typeof document !== 'undefined') {
       transform: translateY(-2px);
     }
     
+    .social-hover:hover {
+      color: #00f2fe !important;
+      text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+      transform: translateY(-2px);
+    }
+
     @keyframes bounce-anim {
       0%, 100% { transform: translateY(0) translateX(-50%); }
       50% { transform: translateY(6px) translateX(-50%); }
