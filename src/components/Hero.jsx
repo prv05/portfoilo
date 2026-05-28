@@ -44,21 +44,61 @@ const Hero = () => {
   // Typewriter sequence simulation
   useEffect(() => {
     const getClientDetails = () => {
-      if (typeof window === 'undefined') return { auth: 'GUEST_NODE', kernel: 'SYNAPSE_SYSTEM' };
-      const ua = window.navigator.userAgent.toLowerCase();
-      
-      if (ua.includes('win')) {
-        return { auth: 'WINDOWS_NODE', kernel: 'WINDOWS_OS' };
-      } else if (ua.includes('mac')) {
-        return { auth: 'MACOS_NODE', kernel: 'MAC_OS' };
-      } else if (ua.includes('linux')) {
-        return { auth: 'LINUX_NODE', kernel: 'LINUX_OS' };
-      } else if (ua.includes('android')) {
-        return { auth: 'ANDROID_NODE', kernel: 'ANDROID_OS' };
-      } else if (ua.includes('iphone') || ua.includes('ipad')) {
-        return { auth: 'IOS_NODE', kernel: 'IOS_OS' };
+      if (typeof window === 'undefined') return { auth: 'GUEST_DEVICE', kernel: 'SYNAPSE_OS' };
+      const ua = window.navigator.userAgent;
+      const uaLow = ua.toLowerCase();
+      const platform = window.navigator.platform || '';
+
+      // ── Mobile: iPhone model ──────────────────────────────────
+      if (/iphone/i.test(ua)) {
+        const match = ua.match(/iPhone OS (\d+_\d+)/);
+        const version = match ? match[1].replace('_', '.') : '';
+        return { auth: `IPHONE_iOS${version}`, kernel: 'APPLE_IOS' };
       }
-      return { auth: 'GUEST_NODE', kernel: 'SYNAPSE_OS' };
+
+      // ── Mobile: iPad ─────────────────────────────────────────
+      if (/ipad/i.test(ua)) {
+        return { auth: 'IPAD_DEVICE', kernel: 'APPLE_IPADOS' };
+      }
+
+      // ── Mobile: Android – extract device brand/model ─────────
+      if (/android/i.test(ua)) {
+        const modelMatch = ua.match(/\(Linux.*?;\s*([^)]+?)\s*Build/);
+        if (modelMatch) {
+          const raw = modelMatch[1].trim().replace(/\s+/g, '_').toUpperCase();
+          // Shorten if too long
+          const deviceName = raw.length > 20 ? raw.slice(0, 20) : raw;
+          return { auth: deviceName, kernel: 'ANDROID_KERNEL' };
+        }
+        return { auth: 'ANDROID_DEVICE', kernel: 'ANDROID_KERNEL' };
+      }
+
+      // ── Desktop: Windows – use platform arch ─────────────────
+      if (uaLow.includes('win')) {
+        const arch = platform.includes('64') || uaLow.includes('wow64') || uaLow.includes('win64')
+          ? 'WIN64' : 'WIN32';
+        // Detect Windows 11 (userAgentData not always available, fallback heuristic)
+        const isWin11 = uaLow.includes('windows nt 10') && (
+          parseInt((ua.match(/AppleWebKit\/(\d+)/) || [])[1] || '0') > 600
+        );
+        return { auth: arch, kernel: isWin11 ? 'WINDOWS_NT_11' : 'WINDOWS_NT_10' };
+      }
+
+      // ── Desktop: Mac – detect Apple Silicon vs Intel ──────────
+      if (uaLow.includes('mac')) {
+        const isAppleSilicon = platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+        return {
+          auth: isAppleSilicon ? 'APPLE_ARM64' : 'MACINTEL_X86',
+          kernel: 'DARWIN_XNU'
+        };
+      }
+
+      // ── Desktop: Linux ────────────────────────────────────────
+      if (uaLow.includes('linux')) {
+        return { auth: 'LINUX_X86_64', kernel: 'LINUX_KERNEL' };
+      }
+
+      return { auth: 'GUEST_DEVICE', kernel: 'SYNAPSE_OS' };
     };
 
     const client = getClientDetails();

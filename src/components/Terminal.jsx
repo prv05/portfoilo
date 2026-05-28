@@ -20,9 +20,9 @@ const Terminal = () => {
   const consoleEndRef = useRef(null);
   const matrixCanvasRef = useRef(null);
 
-  // Auto scroll terminal to bottom
+  // Auto scroll terminal to bottom — only after user has typed a command (not on initial load)
   useEffect(() => {
-    if (consoleEndRef.current) {
+    if (consoleEndRef.current && history.length > 3) {
       consoleEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [history]);

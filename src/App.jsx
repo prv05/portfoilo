@@ -49,7 +49,7 @@ function App() {
           <div style={styles.footerRow}>
             <div style={styles.footerLeft}>
               <span style={styles.copyright}>
-                © {new Date().getFullYear()} SYNAPSE // CORE. ALL RIGHTS RESERVED.
+                © {new Date().getFullYear()} Pratham Vernekar. All Rights Reserved.
               </span>
               <span style={styles.cryptHash}>
                 SECURE_HASH: SHA-256 [e3b0c442...85a30813]
