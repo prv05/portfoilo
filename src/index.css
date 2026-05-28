@@ -1,0 +1,261 @@
+/* Custom Design System - Cybernetic Dark Theme */
+:root {
+  --bg-primary: #03000b;       /* Deep obsidian black */
+  --bg-secondary: #0a061b;     /* High-depth dark violet */
+  --bg-card: rgba(10, 6, 27, 0.45); /* Transparent glass card */
+  --bg-terminal: rgba(5, 2, 15, 0.9); /* Dark command window */
+  
+  --border-cyan: rgba(0, 242, 254, 0.2);
+  --border-glow: rgba(0, 242, 254, 0.4);
+  
+  --color-cyan: #00f2fe;       /* High-energy cyber cyan */
+  --color-violet: #8a2be2;     /* Electric purple */
+  --color-pink: #ff007f;       /* Accent neon magenta */
+  --color-green: #39ff14;      /* Matrix neon green */
+  
+  --text-main: #e2e8f0;        /* Crisp silver text */
+  --text-muted: #94a3b8;       /* Muted blue-grey */
+  
+  --glow-cyan: 0 0 15px rgba(0, 242, 254, 0.4);
+  --glow-violet: 0 0 15px rgba(138, 43, 226, 0.4);
+  
+  --font-header: 'Orbitron', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+/* Base resets & customization */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-cyan) var(--bg-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Sleek Webkit Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-cyan);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+/* Selection Highlight */
+::selection {
+  background: var(--color-cyan);
+  color: #000;
+}
+
+/* Background Cyber Grid Mesh overlay */
+.cyber-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: 
+    linear-gradient(rgba(0, 242, 254, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 254, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cyber-radial {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(3, 0, 11, 0.85) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Header & Typography styling */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-header);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.glow-text {
+  text-shadow: var(--glow-cyan);
+  color: var(--color-cyan);
+}
+
+.glow-text-purple {
+  text-shadow: var(--glow-violet);
+  color: var(--color-violet);
+}
+
+/* Premium Glassmorphic Panels */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--border-cyan);
+  border-radius: 12px;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel:hover {
+  border-color: rgba(0, 242, 254, 0.4);
+  box-shadow: 0 8px 32px 0 rgba(0, 242, 254, 0.1), var(--glow-cyan) / 4;
+}
+
+/* Simulated Glitch Animation */
+.glitch-wrapper {
+  position: relative;
+}
+
+.glitch {
+  position: relative;
+  animation: glitch-anim 4s infinite linear alternate-reverse;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  clip: rect(0, 0, 0, 0); 
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 var(--color-pink);
+  animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 var(--color-cyan), 0 2px var(--color-violet);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+/* Glitch Keyframes */
+@keyframes glitch-anim {
+  0% { clip: rect(15px, 9999px, 66px, 0); }
+  10% { clip: rect(34px, 9999px, 5px, 0); }
+  20% { clip: rect(85px, 9999px, 98px, 0); }
+  30% { clip: rect(12px, 9999px, 64px, 0); }
+  40% { clip: rect(50px, 9999px, 32px, 0); }
+  50% { clip: rect(95px, 9999px, 80px, 0); }
+  60% { clip: rect(4px, 9999px, 45px, 0); }
+  70% { clip: rect(60px, 9999px, 12px, 0); }
+  80% { clip: rect(22px, 9999px, 75px, 0); }
+  90% { clip: rect(78px, 9999px, 50px, 0); }
+  100% { clip: rect(3px, 9999px, 90px, 0); }
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip: rect(10px, 9999px, 40px, 0); }
+  20% { clip: rect(60px, 9999px, 20px, 0); }
+  40% { clip: rect(30px, 9999px, 80px, 0); }
+  60% { clip: rect(80px, 9999px, 10px, 0); }
+  80% { clip: rect(40px, 9999px, 70px, 0); }
+  100% { clip: rect(70px, 9999px, 30px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(20px, 9999px, 80px, 0); }
+  20% { clip: rect(40px, 9999px, 30px, 0); }
+  40% { clip: rect(70px, 9999px, 90px, 0); }
+  60% { clip: rect(10px, 9999px, 50px, 0); }
+  80% { clip: rect(90px, 9999px, 20px, 0); }
+  100% { clip: rect(30px, 9999px, 60px, 0); }
+}
+
+/* Interactive custom elements */
+.pulse-glow {
+  animation: pulse-glow-keyframes 2.5s infinite alternate;
+}
+
+@keyframes pulse-glow-keyframes {
+  0% {
+    box-shadow: 0 0 5px rgba(0, 242, 254, 0.2), inset 0 0 5px rgba(0, 242, 254, 0.1);
+    border-color: rgba(0, 242, 254, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.4), inset 0 0 10px rgba(0, 242, 254, 0.2);
+    border-color: rgba(0, 242, 254, 0.6);
+  }
+}
+
+/* Custom layout utility classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 0;
+  position: relative;
+}
+
+.terminal-text {
+  font-family: var(--font-mono);
+  color: var(--text-main);
+}
+
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background: rgba(0, 242, 254, 0.08);
+  border: 1px solid rgba(0, 242, 254, 0.2);
+  color: var(--color-cyan);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* Scan line sweeping animation */
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, transparent, var(--color-cyan), transparent);
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 999;
+  animation: scan-anim 8s linear infinite;
+}
+
+@keyframes scan-anim {
+  0% { top: -10px; }
+  100% { top: 100%; }
+}
